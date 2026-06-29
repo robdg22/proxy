@@ -8,6 +8,9 @@ const corsHeaders = {
   'Access-Control-Max-Age': '86400',
 }
 
+// Keep the proxy close to Tesco's UK preview origin; US regions have seen upstream fetch failures.
+export const preferredRegion = 'lhr1'
+
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json()
